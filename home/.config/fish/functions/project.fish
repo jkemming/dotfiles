@@ -4,7 +4,8 @@ function project --description 'Jump to a repository or directory under ~/Projec
     set -l selection (
         begin
             # Cloned repositories at arbitrary depth, without descending into them
-            find $root/Repositories -name node_modules -prune -o -name .git -prune -printf '%h\n'
+            # (a directory containing .git is printed and pruned, so nested .git dirs in build output are skipped)
+            find $root/Repositories -name node_modules -prune -o -type d -exec test -e '{}/.git' \; -print -prune
             # Other top-level directories
             find $root -mindepth 1 -maxdepth 1 -type d ! -name Repositories
         end \
