@@ -1,6 +1,8 @@
 status is-interactive; or return
 
 abbr --add - 'cd -'
+abbr --add dp disable-private-mode
+abbr --add ep enable-private-mode
 abbr --add g git
 abbr --add ga 'git add'
 abbr --add gaa 'git add --all'
