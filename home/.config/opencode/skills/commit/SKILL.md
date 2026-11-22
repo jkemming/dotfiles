@@ -40,4 +40,4 @@ docs: update README with setup steps [skip ci]
 - In repos with CI, append `[skip ci]` to the subject of commits that don't need to be deployed or tested. Omit it in repos without CI.
 - Only the tip commit of a push is checked for `[skip ci]`. When committing and pushing several commits together, never leave `[skip ci]` on the last commit if any earlier commit in the push needs CI.
 - Keep unrelated changes in separate commits; never bundle them into one.
-- Do not amend, rebase, or push unless the user asked for it.
+- Do not amend or rebase unless the user asked for it. Push only when the user asked for it or when the personal instructions (`AGENTS.md`) allow pushing finished changes autonomously.
