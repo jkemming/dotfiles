@@ -11,8 +11,6 @@
 - Use [Conventional Commits](https://www.conventionalcommits.org/).
 - Never add an AI as a co-author (no `Co-authored-by` trailer for an AI, and no "Generated with …" footer). AIs are not natural persons and cannot hold authorship.
 - When asked to commit, follow the `commit` skill.
-- Commit and push finished changes autonomously, without asking first. A change is finished when it is complete, the repository's checks (e.g. `mise run check`) pass and the docs are up to date. Follow the `commit` skill for each commit and push the branch you are on to its upstream.
-- This permission has limits: never force-push, never push to a branch other than the current one, don't push unfinished or failing work, and don't push in a repository that has no remote. It covers git only. The rules under "Infrastructure tooling" still apply, including for changes that deploy on push.
 
 ## Documentation
 
