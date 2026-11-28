@@ -35,6 +35,7 @@ Don't document things that are easily apparent from the code and likely to chang
 - What a well-named function, variable or parameter does.
 - Step-by-step restatements of the code.
 - Lists that mirror something the code enumerates (all endpoints, all fields, all files).
+- What has or has not been verified, tried by hand or tested on hardware, what a test run found, and what is still to be checked. That includes "verified", "tested", "known to work" and "not verified" sections and lists, positive results as much as gaps. That status changes with every run, so it is out of date as soon as it is written, and persistent, general-purpose docs (README, `docs/`, comments in the code) are no place for it. What a test can check is a test; the rest goes in the commit message or the conversation. What a finding taught is not status: a quirk of a tool, why something is built the way it is, how to troubleshoot it. Write that down as a plain fact where it applies, without saying how it was found.
 
 Describe the concept and point to the code instead (e.g. "The timeout is configured in `Config`" rather than "The timeout is 30 seconds").
 
