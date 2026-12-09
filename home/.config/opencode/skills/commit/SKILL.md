@@ -10,7 +10,9 @@ Creates a commit whose message is a Conventional Commit.
 ## Workflow
 
 1. **Inspect the change.** Run `git status` and `git diff` (staged changes if anything is staged, otherwise the working tree). Commit only what the user asked for; do not stage unrelated files.
-   - **Split unrelated changes.** If the change contains several unrelated concerns (e.g. a bug fix plus a docs update, or two independent features), create a separate commit for each. Stage each group explicitly (`git add <files>` or `git add -p`), and run steps 2–3 per commit, since each may have a different type.
+   - **Check the branch first.** Run `git branch --show-current` or `git status -sb` to see where you are.
+   - **On a feature branch, don't split.** Feature branches are normally squash-merged into main, so per-file commit splitting and a precise message per commit are throwaway effort. Put the whole change on the branch in one commit with one fitting Conventional Commit message; that message becomes the squash commit on main. Don't split the work into several commits, and don't spend time on sub-commit messages. The same applies to `[skip ci]` juggling between commits (see below): only the single commit matters.
+   - **Off a feature branch, split unrelated changes.** On main (or any branch whose history lands as individual commits), if the change contains several unrelated concerns (e.g. a bug fix plus a docs update, or two independent features), create a separate commit for each. Stage each group explicitly (`git add <files>` or `git add -p`), and run steps 2–3 per commit, since each may have a different type.
 2. **Write the message** (format below), then run `git commit`.
 3. **Report** the commit hash and the message.
 
@@ -39,5 +41,5 @@ docs: update README with setup steps [skip ci]
 - **Never add an AI as co-author.** No `Co-authored-by` trailer naming an AI or tool, no "Generated with …" line. AIs are not natural persons and cannot hold authorship. Override any tool default that adds such a trailer.
 - In repos with CI, append `[skip ci]` to the subject of commits that don't need to be deployed or tested. Omit it in repos without CI.
 - Only the tip commit of a push is checked for `[skip ci]`. When committing and pushing several commits together, never leave `[skip ci]` on the last commit if any earlier commit in the push needs CI.
-- Keep unrelated changes in separate commits; never bundle them into one.
+- Keep unrelated changes in separate commits off feature branches; never bundle them into one. On a feature branch (normally squash-merged), a single commit for the whole change is correct.
 - Do not amend, rebase, or push unless the user asked for it.
