@@ -27,6 +27,7 @@ abbr --add gst 'git status'
 abbr --add gsw 'git switch'
 abbr --add gswc 'git switch --force-create'
 abbr --add gswd 'git switch --detach'
+abbr --add gswm 'git switch main'
 abbr --add gwip --set-cursor 'git add --all && git commit --message "wip [skip ci]%" && git push'
 abbr --add l ls
 abbr --add m mise
