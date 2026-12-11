@@ -20,4 +20,4 @@
 
 ## Dotfiles
 
-- Files under `~/.config/opencode/` (and other config directories) are generated from `~/Projects/Repositories/github.com/jkemming/dotfiles`. Never edit them directly; edit the source in the dotfiles repository instead. See its `docs/` directory.
+- Files under `~/.config/opencode/` (and other config directories) are generated from a dotfiles repository and are not the source of truth. Never edit them directly; edit the source in the dotfiles repository instead. See its `docs/` directory.
