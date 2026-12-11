@@ -6,6 +6,7 @@ auto_install = false
 
 [tools]
 fzf = "0"
+gh = "2"
 "github:jkemming/kgrant" = "0.2.1"
 gradle = "8"
 java = "temurin-21"
