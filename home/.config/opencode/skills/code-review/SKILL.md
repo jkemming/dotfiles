@@ -80,7 +80,9 @@ Group findings by severity, most important first. Omit empty groups.
 - **Should fix**: duplication, missed integration with existing code, hardcoded copies of logic results, missing tests, design problems.
 - **Nit**: naming, style, minor readability. Keep these few.
 
-For each finding give `file:line`, what is wrong, why it matters, and a concrete suggestion (for duplication, name the existing code and the proposed shared abstraction). Finish with one or two sentences of overall assessment, and mention what looked good if it is noteworthy.
+Number every finding with a unique, sequential number (1, 2, 3, ...) that runs continuously across all severity groups and never restarts, so each finding can be referenced unambiguously (e.g. "fix 3 and 5"). Do not reuse a number within one report.
+
+For each finding give its number, `file:line`, what is wrong, why it matters, and a concrete suggestion (for duplication, name the existing code and the proposed shared abstraction). Finish with one or two sentences of overall assessment, and mention what looked good if it is noteworthy.
 
 ## Rules
 
