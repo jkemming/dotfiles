@@ -17,10 +17,9 @@ function project --description 'Jump to a repository or directory under ~/Projec
         return 1
     end
 
-    # No --select-1: always show the menu, even with a single entry
     set -l selection (
         printf '%s\n' $projects \
-            | fzf --query "$argv" --preview "ls -lah --color=always $root/{}"
+            | fzf --no-select-1 --query "$argv" --preview "ls -lah --color=always $root/{}"
     )
     and cd $root/$selection
 end

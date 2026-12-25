@@ -7,10 +7,9 @@ function drive --description 'Jump to a mounted external drive under /run/media/
         return 1
     end
 
-    # No --select-1: always show the menu, even with a single drive
     set -l selection (
         printf '%s\n' $drives \
-            | fzf --query "$argv" --preview "ls -lah --color=always $root/{}"
+            | fzf --no-select-1 --query "$argv" --preview "ls -lah --color=always $root/{}"
     )
     and cd $root/$selection
 end
