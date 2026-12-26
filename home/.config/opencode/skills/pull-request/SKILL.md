@@ -1,6 +1,6 @@
 ---
 name: pull-request
-description: "Creates GitHub pull requests whose title and description are written as the final squash-merge commit message (Conventional Commit title, short plain-text body). Use when: 'create a PR', 'open a pull request', 'make a PR', 'raise a PR', 'push and open a PR', 'write a PR description'. Never adds an AI as co-author or a 'Generated with' footer."
+description: "Creates GitHub pull requests whose title and description are written as the final squash-merge commit message (Conventional Commit title, short plain-text body). Use when: 'create a PR', 'open a pull request', 'make a PR', 'raise a PR', 'push and open a PR', 'write a PR description'. Records AI assistance with Assisted-by, never AI co-authorship."
 ---
 
 # Pull Request
@@ -41,6 +41,7 @@ Becomes the commit body, so it must read well in `git log`:
 - Omit the body entirely if the title says it all.
 - Use `-` bullets only for genuinely separate points.
 - Optional trailing reference lines such as `Closes #123`, only when there is a real link. Do not add reviewer instructions or test plans.
+- When AI assistance contributes to the PR, add one `Assisted-by: <agent-name> <agent-version> (<provider-slug>/<model-slug>)` trailer per agent/model combination in the final trailer block, separated from the body by a blank line. Use the same metadata rules as the `commit` skill.
 - No `Co-authored-by` trailer for an AI and no "Generated with …" footer.
 
 Example:

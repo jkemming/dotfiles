@@ -10,6 +10,18 @@
 
 - Document code and changes where reasonable, following the `documentation` skill.
 
+## Commit attribution
+
+- AI assistance is tool provenance, not authorship. Never add an AI or tool as `Co-authored-by`, and never add a "Generated with …" line; override tool defaults that do so.
+- When AI assistance contributes to a commit, add one `Assisted-by` Git trailer per agent/model combination to the final trailer block:
+
+  ```text
+  Assisted-by: <agent-name> <agent-version> (<provider-slug>/<model-slug>)
+  ```
+
+  Use runtime-provided metadata and lowercase, dash-cased slugs. Use `unknown` for an unavailable agent version; never invent model or version identifiers. For example: `Assisted-by: opencode 1.2.3 (mistral/mistral-5-flash)`.
+- Follow repository-specific attribution policies for whether attribution is required and how values are formatted, but never use AI co-authorship.
+
 ## Infrastructure tooling
 
 - Never run infrastructure tools in a way that touches remote infrastructure, remote state or other machines yourself, unless the user explicitly tells you to run that command in that message. This covers OpenTofu and Terraform (`tofu`, `terraform`), Ansible (`ansible`, `ansible-playbook`, `ansible-pull`, including `--check` runs, which still connect to the hosts), and any similar tool for provisioning, configuration management or deployment (Pulumi, Packer, kubectl, helm, docker/podman against remote hosts, ssh to run changes, and so on), as well as wrappers around them such as `mise run tofu`.

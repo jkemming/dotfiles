@@ -1,6 +1,6 @@
 ---
 name: commit
-description: "Writes git commit messages as Conventional Commits (e.g. fix: ...). Use when: 'commit this', 'commit my changes', 'write a commit message', 'commit and push', 'make a commit'. Never adds an AI as co-author."
+description: "Writes git commit messages as Conventional Commits (e.g. fix: ...). Use when: 'commit this', 'commit my changes', 'write a commit message', 'commit and push', 'make a commit'. Records AI assistance with Assisted-by, never AI co-authorship."
 ---
 
 # Commit
@@ -25,6 +25,13 @@ Creates a commit whose message is a Conventional Commit.
 - `type`: one of `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`.
 - `description`: imperative mood, lowercase start, no trailing period, ideally under 72 characters. Only the first word starts lowercase; use proper capitalization everywhere else, e.g. names like `Java`, `Kotlin`, `Kafka` and abbreviations like `JDK`, `API`, `S3` (`fix: use JDK 21 for Java builds`, not `fix: use jdk 21 for java builds`). If the first word is itself a name or abbreviation, keep its proper capitalization.
 - Add a body only when the *why* is not obvious; separate it from the subject with a blank line.
+- When AI assistance contributes to the commit, add one `Assisted-by` trailer per agent/model combination in the final trailer block, separated from the subject or body by a blank line:
+
+  ```text
+  Assisted-by: <agent-name> <agent-version> (<provider-slug>/<model-slug>)
+  ```
+
+  Use runtime-provided metadata and lowercase, dash-cased slugs. Use `unknown` for an unavailable agent version; never invent model or version identifiers.
 - Skip CI: only in repos where CI is set up (e.g. `.github/workflows`, `.gitlab-ci.yml`, `Jenkinsfile`); in repos without CI, never add it. For commits that need neither deployment nor testing (e.g. docs, comments, README or other non-code changes), append `[skip ci]` to the end of the subject line. Never add it to commits with functional changes or changes that affect tests, builds, or pipelines.
   - **Pushing several commits at once:** CI only evaluates the last (tip) commit of a push for `[skip ci]`. If any commit in the push needs CI, the tip commit must not contain `[skip ci]`, even if the tip itself is only docs. Order the commits so a CI-relevant one comes last, or omit `[skip ci]` from the tip. Only use `[skip ci]` on the tip when every commit in the push is skippable. Check which commits are unpushed (`git log @{u}..`) before deciding.
 
